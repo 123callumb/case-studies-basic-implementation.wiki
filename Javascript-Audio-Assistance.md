@@ -1,5 +1,4 @@
-`
-/*
+`/*
  * Talkify.js allows us to send a request for an text to speech audio sample that can
  * be played on the website. Here we have set up the talkify apiKey required for the service.
  * You are allocated 1000 free requests a month on the free account. This is enough for
