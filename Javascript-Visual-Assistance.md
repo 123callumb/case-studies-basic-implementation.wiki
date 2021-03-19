@@ -22,6 +22,7 @@ Initialising the values
 
 ***
 Opens and closes the container, may be triggered on page load if the cookie is set to load it (further on)
+***
     //open/close accessibility container
     function toggleRB() {
         if (isRBOpen == true) {
