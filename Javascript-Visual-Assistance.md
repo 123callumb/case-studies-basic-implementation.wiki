@@ -5,8 +5,6 @@ Talkify.js allows us to send a request for an text to speech audio sample that c
 
 ***
 
-Here we have set up the talkify apiKey required for the service. You are allocated 1000 free requests a month on the free account. This is enough for testing purposes for this case studies project.
-
     let isRBOpen = false;
     let fontSizes = { 0: "fnt_small", 1: "fnt_medium", 2: "fnt_large" };
     let colorPalettes = { 0: "col_default", 1: "col_highcontr", 2: "col_greyscale" };
@@ -19,6 +17,8 @@ Here we have set up the talkify apiKey required for the service. You are allocat
     let isOpenCookie = "accessibility_o"
     let fontSizeCookie = "accessibility_fs";
     let colourPaletteCookie = "accessibility_cp";
+
+***
 
     //open/close accessibility container
     function toggleRB() {
@@ -34,11 +34,14 @@ Here we have set up the talkify apiKey required for the service. You are allocat
         createCookie(isOpenCookie, isRBOpen, 1);
     }
 
+***
+
     //register buttons
     window.addEventListener('load', (event) => {
         InitAccessibility();
     });
 
+***
     function InitAccessibility() {
         originalElementFontSizes = [];
         originalBackgroundColors = [];
@@ -90,6 +93,7 @@ Here we have set up the talkify apiKey required for the service. You are allocat
         ChangeColorPalette();
     }
 
+***
     //change selections
     function selectFontSize() { //fonts
         var fontBtns = document.getElementsByClassName("rb_fon");
@@ -118,6 +122,7 @@ Here we have set up the talkify apiKey required for the service. You are allocat
         createCookie(colourPaletteCookie, currentColorPalette, 1);
     }
 
+***
     function ChangeFontSize() {
         var elements = document.getElementsByTagName("*");
         for (var i = 0; i < elements.length; ++i) {
@@ -129,7 +134,7 @@ Here we have set up the talkify apiKey required for the service. You are allocat
             }
         }
     }
-
+***
     function ChangeColorPalette() {
         var elements = document.getElementsByTagName("*");
         
@@ -160,6 +165,7 @@ Here we have set up the talkify apiKey required for the service. You are allocat
         }
     }
 
+***
     //cookie helpers
     function createCookie(name, value, days) {
         if (days) {
