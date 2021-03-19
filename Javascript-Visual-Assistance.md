@@ -1,8 +1,10 @@
 ### /Application\wwwroot\js\readability.js
 [readability.js](https://github.com/123callumb/case-studies-basic-implementation/blob/7e5a21390255ad03c5841c3ec32813cc92cd847e//Application\wwwroot\js\readability.js)
 
-Talkify.js allows us to send a request for an text to speech audio sample that can be played on the website. 
+Readability.js gives us the accessibility functionality for visually impaired users.
 
+***
+Initialising the values 
 ***
 
     let isRBOpen = false;
@@ -19,7 +21,7 @@ Talkify.js allows us to send a request for an text to speech audio sample that c
     let colourPaletteCookie = "accessibility_cp";
 
 ***
-
+Opens and closes the container, may be triggered on page load if the cookie is set to load it (further on)
     //open/close accessibility container
     function toggleRB() {
         if (isRBOpen == true) {
@@ -35,13 +37,14 @@ Talkify.js allows us to send a request for an text to speech audio sample that c
     }
 
 ***
-
+run the initialisation code on page load
     //register buttons
     window.addEventListener('load', (event) => {
         InitAccessibility();
     });
 
 ***
+The initialisation code - this is run on page load as well as when a new modal is opened. This is needed because of cookie settings altering the settings.
     function InitAccessibility() {
         originalElementFontSizes = [];
         originalBackgroundColors = [];
@@ -94,6 +97,7 @@ Talkify.js allows us to send a request for an text to speech audio sample that c
     }
 
 ***
+These functions are used to initialise the font / palette change when a new one is selected.
     //change selections
     function selectFontSize() { //fonts
         var fontBtns = document.getElementsByClassName("rb_fon");
@@ -123,6 +127,7 @@ Talkify.js allows us to send a request for an text to speech audio sample that c
     }
 
 ***
+
     function ChangeFontSize() {
         var elements = document.getElementsByTagName("*");
         for (var i = 0; i < elements.length; ++i) {
@@ -135,6 +140,7 @@ Talkify.js allows us to send a request for an text to speech audio sample that c
         }
     }
 ***
+Here the palette/ fonts are actually changed on DOM side
     function ChangeColorPalette() {
         var elements = document.getElementsByTagName("*");
         
@@ -166,6 +172,7 @@ Talkify.js allows us to send a request for an text to speech audio sample that c
     }
 
 ***
+Cookie helper functions to edit/ create / read cookies. CreateCookie is used for both creating and editing.
     //cookie helpers
     function createCookie(name, value, days) {
         if (days) {
