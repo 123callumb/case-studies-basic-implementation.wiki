@@ -38,6 +38,7 @@ Opens and closes the container, may be triggered on page load if the cookie is s
 
 ***
 run the initialisation code on page load
+***
     //register buttons
     window.addEventListener('load', (event) => {
         InitAccessibility();
@@ -45,6 +46,8 @@ run the initialisation code on page load
 
 ***
 The initialisation code - this is run on page load as well as when a new modal is opened. This is needed because of cookie settings altering the settings.
+***
+
     function InitAccessibility() {
         originalElementFontSizes = [];
         originalBackgroundColors = [];
@@ -98,6 +101,8 @@ The initialisation code - this is run on page load as well as when a new modal i
 
 ***
 These functions are used to initialise the font / palette change when a new one is selected.
+***
+
     //change selections
     function selectFontSize() { //fonts
         var fontBtns = document.getElementsByClassName("rb_fon");
@@ -125,9 +130,9 @@ These functions are used to initialise the font / palette change when a new one 
         //edit cookie
         createCookie(colourPaletteCookie, currentColorPalette, 1);
     }
-
 ***
-
+Here the palette/ fonts are actually changed on DOM side
+***
     function ChangeFontSize() {
         var elements = document.getElementsByTagName("*");
         for (var i = 0; i < elements.length; ++i) {
@@ -139,8 +144,6 @@ These functions are used to initialise the font / palette change when a new one 
             }
         }
     }
-***
-Here the palette/ fonts are actually changed on DOM side
     function ChangeColorPalette() {
         var elements = document.getElementsByTagName("*");
         
@@ -173,6 +176,7 @@ Here the palette/ fonts are actually changed on DOM side
 
 ***
 Cookie helper functions to edit/ create / read cookies. CreateCookie is used for both creating and editing.
+***
     //cookie helpers
     function createCookie(name, value, days) {
         if (days) {
