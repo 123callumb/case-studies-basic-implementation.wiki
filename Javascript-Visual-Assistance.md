@@ -1,3 +1,15 @@
+### /Application\wwwroot\js\readability.js
+[readability.js](https://github.com/123callumb/case-studies-basic-implementation/blob/7e5a21390255ad03c5841c3ec32813cc92cd847e//Application\wwwroot\js\readability.js)
+
+Talkify.js allows us to send a request for an text to speech audio sample that can be played on the website. 
+
+***
+
+Here we have set up the talkify apiKey required for the service. You are allocated 1000 free requests a month on the free account. This is enough for testing purposes for this case studies project.
+
+    talkify.config.remoteService.host = 'https://talkify.net';
+    talkify.config.remoteService.apiKey = '298c9307-7ac8-4654-8cf5-7de63ff4f95f';
+
     let isRBOpen = false;
     let fontSizes = { 0: "fnt_small", 1: "fnt_medium", 2: "fnt_large" };
     let colorPalettes = { 0: "col_default", 1: "col_highcontr", 2: "col_greyscale" };
